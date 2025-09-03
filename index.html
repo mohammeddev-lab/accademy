@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+        <meta name="keyword" content="learn-html, learn-css, learn-javascript, learn-php, learn-python, learn-Typescript, learn-c++, learn front-end, learn back-end">
+    <meta name="description" content="Free learn path website developement">
+    <meta name="author" content="Mohammed OFF">
+    <title>Auth Form</title>
+    <!-- Main Template Css File -->
+    <link rel="stylesheet" href="css/login.css">
+    <!-- Font Awesome library-->
+    <link rel="stylesheet" href="css/all.min.css">
+    <!--  icon for login image -->
+    <link rel="icon" type="image/png" href="images/login.png">
+    <!-- Render All Element Normally -->
+    <!-- <link rel="stylesheet" href="css/normall.css"> -->
+</head>
+<body>
+    <div class="container">
+        <div class="login-form">
+            <h2 id="formTitle" ">Welcome back</h2>
+            <form id="authForm" novalidate>
+                <input type="email" name="email" placeholder="Email address" required>
+                <div class="signup-fields hidden">
+                    <input type="text" name="name" placeholder="Full Name">
+                    <input type="number" name="age" placeholder="Age" min="13" max="120">
+                    <select name="country">
+                        <option value="">Select Country</option>
+                        <option value="US">United States</option>
+                        <option value="UK">United Kingdom</option>
+                        <option value="CA">Canada</option>
+                        <option value="AU">Australia</option>
+                        <option value="FR">France</option>
+                        <option value="DE">Germany</option>
+                        <option value="JP">Japan</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <input type="password" name="password" placeholder="Password" required>
+                <input type="password" name="confirmPassword" placeholder="Confirm Password" class="hidden">     
+                <button type="submit" id="submitBtn">Sign in</button>
+            </form>
+            <p class="toggle-text">
+                Don't have an account? 
+                <button class="toggle-btn" id="toggleBtn">Sign up</button>
+            </p>
+        </div>
+        <div class="content">
+            <h1>Start Your Programming Journey Today</h1>
+            <p>Join our platform and learn programming from industry experts through interactive lessons and hands-on projects.</p>
+            <div class="features">
+                <div class="feature">✨ Interactive Lessons</div>
+                <div class="feature">🚀 Real Projects</div>
+                <div class="feature">👥 Community Support</div>
+            </div>
+        </div>
+    </div>
+    <!-- <script>
+        const form = document.getElementById('authForm');
+        const toggleBtn = document.getElementById('toggleBtn');
+        const formTitle = document.getElementById('formTitle');
+        const submitBtn = document.getElementById('submitBtn');
+        const signupFields = document.querySelector('.signup-fields');
+        const confirmPasswordField = form.querySelector('input[name="confirmPassword"]');
+        let isLogin = true;
+        toggleBtn.addEventListener('click', () => {
+            isLogin = !isLogin;
+            formTitle.textContent = isLogin ? 'Welcome back' : 'Create account';
+            submitBtn.textContent = isLogin ? 'Sign in' : 'Create account';
+            toggleBtn.textContent = isLogin ? 'Sign up' : 'Log in';
+            document.querySelector('.toggle-text').firstChild.textContent =
+                isLogin ? "Don't have an account? " : "Already have an account? ";
+            signupFields.classList.toggle('hidden');
+            confirmPasswordField.classList.toggle('hidden');
+            form.reset();
+        });
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            // تعطيل التحقق من الحقول المخفية
+            const allInputs = form.querySelectorAll('input, select');
+            allInputs.forEach(input => {
+                if (input.closest('.hidden') || input.classList.contains('hidden')) {
+                    input.removeAttribute('required');
+                } else {
+                    input.setAttribute('required', '');
+                }
+            });
+            const formData = new FormData(form);
+            const data = Object.fromEntries(formData.entries());
+            if (!data.email || !data.password) {
+                alert('Please fill in all required fields');
+                return;
+            }
+            if (!isLogin) {
+                if (!data.name || !data.age || !data.country || !data.confirmPassword) {
+                    alert('Please fill in all required fields');
+                    return;
+                }
+                if (data.password !== data.confirmPassword) {
+                    alert('Passwords do not match');
+                    return;
+                }
+                if (parseInt(data.age) < 13) {
+                    alert('You must be at least 13 years old to create an account');
+                    return;
+                }
+                const userData = {
+                    email: data.email,
+                    password: data.password,
+                    name: data.name,
+                    age: data.age,
+                    country: data.country
+                };
+                localStorage.setItem('user', JSON.stringify(userData));
+                alert('Account created successfully! Please sign in.');
+                toggleBtn.click();
+            } else {
+                const savedUser = JSON.parse(localStorage.getItem('user'));
+                if (!savedUser || data.email !== savedUser.email || data.password !== savedUser.password) {
+                    alert('Invalid email or password');
+                    return;
+                }
+                alert('Login successful!');
+                window.location.href = 'profile.html';
+            }
+        });
+    </script> -->
+    <script src="js/tabs.js"></script>
+</body>
+</html>
+
+
+

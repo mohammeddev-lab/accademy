@@ -1,0 +1,185 @@
+/* Start login formating */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: system-ui, -apple-system, sans-serif;
+} 
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--primary-color);
+    background: linear-gradient(to bottom right, #515673, #525671); 
+    padding: 1rem;
+} 
+.container {
+    width: 100%;
+    max-width: 1200px;
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 3rem;
+    padding: 1rem;
+} 
+
+.login-form {
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+    padding: 2rem;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(8px);
+    border-radius: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    animation: fadeIn 0.5s ease-out;
+}
+#formTitle {
+    color: white; 
+    text-align: center; 
+    margin-bottom: 1rem;
+}
+.content {
+    text-align: center;
+    color: white;
+}
+
+.content h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+}
+
+.content p {
+    font-size: 1.125rem;
+    opacity: 0.8;
+    margin-bottom: 1.5rem;
+}
+
+.features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.feature {
+    padding: 0.5rem 1rem;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 9999px;
+    backdrop-filter: blur(4px);
+    font-size: 0.875rem;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+    position: relative;
+}
+
+.error-message {
+    color: #ff4444;
+    font-size: 0.8rem;
+    position: absolute;
+    bottom: -1.2rem;
+    left: 0;
+}
+
+.hidden {
+    display: none;
+}
+
+select {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 0.5rem;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    margin-bottom: 1rem;
+    appearance: none;
+}
+
+select option {
+    background: #6E59A5;
+    color: white;
+}
+
+input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 0.5rem;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    margin-bottom: 1rem;
+}
+input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+button {
+    width: 100%;
+    padding: 0.75rem;
+    background: #f9c74f;
+    /* background: white; */
+    border: none;
+    border-radius: 0.5rem;
+    color: #6E59A5;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+}
+
+.toggle-text {
+    text-align: center;
+    color: white;
+    margin-top: 1rem;
+}
+
+.toggle-btn {
+    background: none;
+    border: none;
+    color: white;
+    text-decoration: underline;
+    cursor: pointer;
+    padding: 0;
+    font-weight: normal;
+    width: auto;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (min-width: 768px) {
+    .container {
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .content {
+        text-align: left;
+        flex: 1;
+    }
+
+    .features {
+        justify-content: flex-start;
+    }
+
+    h1 {
+        font-size: 3rem;
+    }
+}
+/* Start login formating */
